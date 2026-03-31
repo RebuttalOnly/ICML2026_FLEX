@@ -1,0 +1,307 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Train Short, Inference Long | Project Page</title>
+    <meta
+      name="description"
+      content="Project page for Train Short, Inference Long: Training-free Horizon Extension for Autoregressive Video Generation."
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Source+Sans+3:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <header class="hero">
+      <nav class="top-nav">
+        <div class="brand">FLEX</div>
+        <div class="nav-links">
+          <a href="#abstract">Abstract</a>
+          <a href="#method">Features</a>
+          <a href="#results">Results</a>
+        </div>
+      </nav>
+
+      <div class="hero-content reveal">
+        <h1>
+          <span class="title-main">
+            TRAIN <span class="word-short">SHORT</span>, INFERENCE <span class="word-long">LONG</span>:
+          </span>
+          <span class="title-sub">Training-free Horizon Extension for Autoregressive Video Generation</span>
+        </h1>
+        
+        <p class="authors" style="font-size: clamp(1.2rem, 1.8vw, 1.6rem); font-weight: 600; color: #e0ecfb; margin-top: 100px;">Under Review at ICML 2026</p>
+
+      </div>
+
+      <div class="hero-glow" aria-hidden="true"></div>
+      <div class="hero-grid" aria-hidden="true"></div>
+    </header>
+
+    <main>
+      <section id="abstract" class="section reveal">
+        <div class="section-title-wrap">
+          <h2>Abstract</h2>
+        </div>
+        <div class="card text-card">
+          <p>
+            Autoregressive video diffusion models have emerged as a scalable paradigm for long video generation.
+            However, they often suffer from severe extrapolation failure, where rapid error accumulation leads to
+            significant temporal degradation when extending beyond training horizons. In this paper, we propose
+            <strong>
+              <span class="flex-grad flex-f">F</span><span class="flex-grad flex-l">L</span><span class="flex-grad flex-e">E</span><span class="flex-grad flex-x">X</span>(<span class="flex-grad flex-f">F</span>requency-aware
+              <span class="flex-grad flex-l">L</span>ength
+              <span class="flex-grad flex-e">E</span><span class="flex-grad flex-x">X</span>tension)
+            </strong>,
+            <strong>a training-free inference-time framework that bridges the gap between <span class="term-short">short-term training</span> and <span class="term-long">long-term inference</span>.</strong>
+          </p>
+          <p>
+            On VBench-Long, FLEX outperforms state-of-the-art methods at <strong>6x</strong> extrapolation (30s) and remains
+            competitive with long-video fine-tuned baselines at <strong>12x</strong> scale (60s). As a plug-and-play augmentation, FLEX
+            extends the generation horizon of existing pipelines (e.g., LongLive) to consistent, dynamic synthesis at
+            <strong><span class="term-minutes">minutes level</span></strong>.
+          </p>
+        </div>
+      </section>
+
+      <section id="method" class="section reveal">
+        <div class="section-title-wrap">
+          <h2>Features</h2>
+        </div>
+
+        <div class="component-grid">
+          <article class="card component-card">
+            <h3><span class="feature-index">1</span>Frequency-aware 3D RoPE Modulation</h3>
+            <p>
+              Adaptively interpolates under-trained low-frequency components while extrapolating high-frequency
+              components to preserve multi-scale temporal discriminability.
+            </p>
+          </article>
+          <article class="card component-card">
+            <h3><span class="feature-index">2</span>Antiphase Noise Sampling</h3>
+            <p>
+              A structured noise initialization strategy that injects high-frequency dynamic priors to encourage rich
+              temproal variations.
+            </p>
+          </article>
+          <article class="card component-card">
+            <h3><span class="feature-index">3</span>Inference-only Attention Sink</h3>
+            <p>
+              Adds global structural anchors at inference time for long-range stability, without modifying training or
+              finetuning model weights.
+            </p>
+          </article>
+        </div>
+      </section>
+
+      <section id="results" class="section reveal">
+        <div class="section-title-wrap">
+          <h2>Visual Results</h2>
+        </div>
+
+        <div class="results-block">
+          <h3 class="results-subtitle">30s Videos (6x Horizon Extension)</h3>
+          <div class="card matrix-card">
+            <div class="matrix-shell">
+              <p class="matrix-category">Scenes &amp; Objects</p>
+              <div class="matrix-header">
+                <div class="matrix-method">CausVid</div>
+                <div class="matrix-method">Self Forcing</div>
+                <div class="matrix-method">LongLive</div>
+                <div class="matrix-method">Rolling Forcing</div>
+                <div class="matrix-method matrix-method-ours">Self Forcing+FLEX</div>
+              </div>
+              <div class="matrix-row">
+                <div class="matrix-video"><video controls muted loop playsinline preload="metadata"><source src="asset/videos/30s/causvid/output_165.mp4" type="video/mp4" /></video><div class="prompt-overlay">Prompt 165: [replace with your prompt]</div></div>
+                <div class="matrix-video"><video controls muted loop playsinline preload="metadata"><source src="asset/videos/30s/selfforcing/165.mp4" type="video/mp4" /></video><div class="prompt-overlay">Prompt 165: [replace with your prompt]</div></div>
+                <div class="matrix-video"><video controls muted loop playsinline preload="metadata"><source src="asset/videos/30s/longlive/rank0-165-0_lora.mp4" type="video/mp4" /></video><div class="prompt-overlay">Prompt 165: [replace with your prompt]</div></div>
+                <div class="matrix-video"><video controls muted loop playsinline preload="metadata"><source src="asset/videos/30s/rollingforcing/165.mp4" type="video/mp4" /></video><div class="prompt-overlay">Prompt 165: [replace with your prompt]</div></div>
+                <div class="matrix-video matrix-video-ours"><video controls muted loop playsinline preload="metadata"><source src="asset/videos/30s/flex/165-0_ema.mp4" type="video/mp4" /></video><div class="prompt-overlay">Prompt 165: [replace with your prompt]</div></div>
+              </div>
+              <div class="matrix-row">
+                <div class="matrix-video"><video controls muted loop playsinline preload="metadata"><source src="asset/videos/30s/causvid/output_052.mp4" type="video/mp4" /></video><div class="prompt-overlay">Prompt 052: [replace with your prompt]</div></div>
+                <div class="matrix-video"><video controls muted loop playsinline preload="metadata"><source src="asset/videos/30s/selfforcing/052.mp4" type="video/mp4" /></video><div class="prompt-overlay">Prompt 052: [replace with your prompt]</div></div>
+                <div class="matrix-video"><video controls muted loop playsinline preload="metadata"><source src="asset/videos/30s/longlive/052.mp4" type="video/mp4" /></video><div class="prompt-overlay">Prompt 052: [replace with your prompt]</div></div>
+                <div class="matrix-video"><video controls muted loop playsinline preload="metadata"><source src="asset/videos/30s/rollingforcing/052.mp4" type="video/mp4" /></video><div class="prompt-overlay">Prompt 052: [replace with your prompt]</div></div>
+                <div class="matrix-video matrix-video-ours"><video controls muted loop playsinline preload="metadata"><source src="asset/videos/30s/flex/052.mp4" type="video/mp4" /></video><div class="prompt-overlay">Prompt 052: [replace with your prompt]</div></div>
+              </div>
+              <div class="matrix-row">
+                <div class="matrix-video"><video controls muted loop playsinline preload="metadata"><source src="asset/videos/30s/causvid/output_075.mp4" type="video/mp4" /></video><div class="prompt-overlay">Prompt 075: [replace with your prompt]</div></div>
+                <div class="matrix-video"><video controls muted loop playsinline preload="metadata"><source src="asset/videos/30s/selfforcing/075.mp4" type="video/mp4" /></video><div class="prompt-overlay">Prompt 075: [replace with your prompt]</div></div>
+                <div class="matrix-video"><video controls muted loop playsinline preload="metadata"><source src="asset/videos/30s/longlive/075.mp4" type="video/mp4" /></video><div class="prompt-overlay">Prompt 075: [replace with your prompt]</div></div>
+                <div class="matrix-video"><video controls muted loop playsinline preload="metadata"><source src="asset/videos/30s/rollingforcing/075.mp4" type="video/mp4" /></video><div class="prompt-overlay">Prompt 075: [replace with your prompt]</div></div>
+                <div class="matrix-video matrix-video-ours"><video controls muted loop playsinline preload="metadata"><source src="asset/videos/30s/flex/075.mp4" type="video/mp4" /></video><div class="prompt-overlay">Prompt 075: [replace with your prompt]</div></div>
+              </div>
+
+              <p class="matrix-category">Sports</p>
+              <div class="matrix-header">
+                <div class="matrix-method">CausVid</div>
+                <div class="matrix-method">Self Forcing</div>
+                <div class="matrix-method">LongLive</div>
+                <div class="matrix-method">Rolling Forcing</div>
+                <div class="matrix-method matrix-method-ours">Self Forcing+FLEX</div>
+              </div>
+<div class="matrix-row">
+                <div class="matrix-video"><video controls muted loop playsinline preload="metadata"><source src="asset/videos/30s/causvid/output_033.mp4" type="video/mp4" /></video><div class="prompt-overlay">Prompt 033: [replace with your prompt]</div></div>
+                <div class="matrix-video"><video controls muted loop playsinline preload="metadata"><source src="asset/videos/30s/selfforcing/033.mp4" type="video/mp4" /></video><div class="prompt-overlay">Prompt 033: [replace with your prompt]</div></div>
+                <div class="matrix-video"><video controls muted loop playsinline preload="metadata"><source src="asset/videos/30s/longlive/033.mp4" type="video/mp4" /></video><div class="prompt-overlay">Prompt 033: [replace with your prompt]</div></div>
+                <div class="matrix-video"><video controls muted loop playsinline preload="metadata"><source src="asset/videos/30s/rollingforcing/033.mp4" type="video/mp4" /></video><div class="prompt-overlay">Prompt 033: [replace with your prompt]</div></div>
+                <div class="matrix-video matrix-video-ours"><video controls muted loop playsinline preload="metadata"><source src="asset/videos/30s/flex/033.mp4" type="video/mp4" /></video><div class="prompt-overlay">Prompt 033: [replace with your prompt]</div></div>
+              </div>
+              <div class="matrix-row">
+                <div class="matrix-video"><video controls muted loop playsinline preload="metadata"><source src="asset/videos/30s/causvid/output_164.mp4" type="video/mp4" /></video><div class="prompt-overlay">Prompt 164: [replace with your prompt]</div></div>
+                <div class="matrix-video"><video controls muted loop playsinline preload="metadata"><source src="asset/videos/30s/selfforcing/164.mp4" type="video/mp4" /></video><div class="prompt-overlay">Prompt 164: [replace with your prompt]</div></div>
+                <div class="matrix-video"><video controls muted loop playsinline preload="metadata"><source src="asset/videos/30s/longlive/rank0-164-0_lora.mp4" type="video/mp4" /></video><div class="prompt-overlay">Prompt 164: [replace with your prompt]</div></div>
+                <div class="matrix-video"><video controls muted loop playsinline preload="metadata"><source src="asset/videos/30s/rollingforcing/164.mp4" type="video/mp4" /></video><div class="prompt-overlay">Prompt 164: [replace with your prompt]</div></div>
+                <div class="matrix-video matrix-video-ours"><video controls muted loop playsinline preload="metadata"><source src="asset/videos/30s/flex/164-0_ema.mp4" type="video/mp4" /></video><div class="prompt-overlay">Prompt 164: [replace with your prompt]</div></div>
+              </div>
+              <div class="matrix-row">
+                <div class="matrix-video"><video controls muted loop playsinline preload="metadata"><source src="asset/videos/30s/causvid/output_203.mp4" type="video/mp4" /></video><div class="prompt-overlay">Prompt 203: [replace with your prompt]</div></div>
+                <div class="matrix-video"><video controls muted loop playsinline preload="metadata"><source src="asset/videos/30s/selfforcing/203.mp4" type="video/mp4" /></video><div class="prompt-overlay">Prompt 203: [replace with your prompt]</div></div>
+                <div class="matrix-video"><video controls muted loop playsinline preload="metadata"><source src="asset/videos/30s/longlive/rank0-203-0_lora.mp4" type="video/mp4" /></video><div class="prompt-overlay">Prompt 203: [replace with your prompt]</div></div>
+                <div class="matrix-video"><video controls muted loop playsinline preload="metadata"><source src="asset/videos/30s/rollingforcing/203.mp4" type="video/mp4" /></video><div class="prompt-overlay">Prompt 203: [replace with your prompt]</div></div>
+                <div class="matrix-video matrix-video-ours"><video controls muted loop playsinline preload="metadata"><source src="asset/videos/30s/flex/203-0_ema.mp4" type="video/mp4" /></video><div class="prompt-overlay">Prompt 203: [replace with your prompt]</div></div>
+              </div>
+            </div>
+          <p class="matrix-category">Portraits</p>
+              <div class="matrix-header">
+                <div class="matrix-method">CausVid</div>
+                <div class="matrix-method">Self Forcing</div>
+                <div class="matrix-method">LongLive</div>
+                <div class="matrix-method">Rolling Forcing</div>
+                <div class="matrix-method matrix-method-ours">Self Forcing+FLEX</div>
+              </div>
+              
+              <div class="matrix-row">
+                <div class="matrix-video"><video controls muted loop playsinline preload="metadata"><source src="asset/videos/30s/causvid/output_317.mp4" type="video/mp4" /></video><div class="prompt-overlay">Prompt 317: [replace with your prompt]</div></div>
+                <div class="matrix-video"><video controls muted loop playsinline preload="metadata"><source src="asset/videos/30s/selfforcing/317.mp4" type="video/mp4" /></video><div class="prompt-overlay">Prompt 317: [replace with your prompt]</div></div>
+                <div class="matrix-video"><video controls muted loop playsinline preload="metadata"><source src="asset/videos/30s/longlive/rank0-317-0_lora.mp4" type="video/mp4" /></video><div class="prompt-overlay">Prompt 317: [replace with your prompt]</div></div>
+                <div class="matrix-video"><video controls muted loop playsinline preload="metadata"><source src="asset/videos/30s/rollingforcing/317.mp4" type="video/mp4" /></video><div class="prompt-overlay">Prompt 317: [replace with your prompt]</div></div>
+                <div class="matrix-video matrix-video-ours"><video controls muted loop playsinline preload="metadata"><source src="asset/videos/30s/flex/317-0_ema.mp4" type="video/mp4" /></video><div class="prompt-overlay">Prompt 317: [replace with your prompt]</div></div>
+              </div>
+              <div class="matrix-row">
+                <div class="matrix-video"><video controls muted loop playsinline preload="metadata"><source src="asset/videos/30s/causvid/output_000.mp4" type="video/mp4" /></video><div class="prompt-overlay">Prompt 000: [replace with your prompt]</div></div>
+                <div class="matrix-video"><video controls muted loop playsinline preload="metadata"><source src="asset/videos/30s/selfforcing/000.mp4" type="video/mp4" /></video><div class="prompt-overlay">Prompt 000: [replace with your prompt]</div></div>
+                <div class="matrix-video"><video controls muted loop playsinline preload="metadata"><source src="asset/videos/30s/longlive/rank0-000_lora.mp4" type="video/mp4" /></video><div class="prompt-overlay">Prompt 000: [replace with your prompt]</div></div>
+                <div class="matrix-video"><video controls muted loop playsinline preload="metadata"><source src="asset/videos/30s/rollingforcing/000.mp4" type="video/mp4" /></video><div class="prompt-overlay">Prompt 000: [replace with your prompt]</div></div>
+                <div class="matrix-video matrix-video-ours"><video controls muted loop playsinline preload="metadata"><source src="asset/videos/30s/flex/000.mp4" type="video/mp4" /></video><div class="prompt-overlay">Prompt 000: [replace with your prompt]</div></div>
+              </div>
+              <div class="matrix-row">
+                <div class="matrix-video"><video controls muted loop playsinline preload="metadata"><source src="asset/videos/30s/causvid/output_010.mp4" type="video/mp4" /></video><div class="prompt-overlay">Prompt 010: [replace with your prompt]</div></div>
+                <div class="matrix-video"><video controls muted loop playsinline preload="metadata"><source src="asset/videos/30s/selfforcing/010.mp4" type="video/mp4" /></video><div class="prompt-overlay">Prompt 010: [replace with your prompt]</div></div>
+                <div class="matrix-video"><video controls muted loop playsinline preload="metadata"><source src="asset/videos/30s/longlive/010.mp4" type="video/mp4" /></video><div class="prompt-overlay">Prompt 010: [replace with your prompt]</div></div>
+                <div class="matrix-video"><video controls muted loop playsinline preload="metadata"><source src="asset/videos/30s/rollingforcing/010.mp4" type="video/mp4" /></video><div class="prompt-overlay">Prompt 010: [replace with your prompt]</div></div>
+                <div class="matrix-video matrix-video-ours"><video controls muted loop playsinline preload="metadata"><source src="asset/videos/30s/flex/010.mp4" type="video/mp4" /></video><div class="prompt-overlay">Prompt 010: [replace with your prompt]</div></div>
+              </div>
+
+              <p class="matrix-category">Animation</p>
+              <div class="matrix-header">
+                <div class="matrix-method">CausVid</div>
+                <div class="matrix-method">Self Forcing</div>
+                <div class="matrix-method">LongLive</div>
+                <div class="matrix-method">Rolling Forcing</div>
+                <div class="matrix-method matrix-method-ours">Self Forcing+FLEX</div>
+              </div>
+              <div class="matrix-row">
+                <div class="matrix-video"><video controls muted loop playsinline preload="metadata"><source src="asset/videos/30s/causvid/output_865.mp4" type="video/mp4" /></video><div class="prompt-overlay">Prompt 865: [replace with your prompt]</div></div>
+                <div class="matrix-video"><video controls muted loop playsinline preload="metadata"><source src="asset/videos/30s/selfforcing/865.mp4" type="video/mp4" /></video><div class="prompt-overlay">Prompt 865: [replace with your prompt]</div></div>
+                <div class="matrix-video"><video controls muted loop playsinline preload="metadata"><source src="asset/videos/30s/longlive/rank0-865-0_lora.mp4" type="video/mp4" /></video><div class="prompt-overlay">Prompt 865: [replace with your prompt]</div></div>
+                <div class="matrix-video"><video controls muted loop playsinline preload="metadata"><source src="asset/videos/30s/rollingforcing/865.mp4" type="video/mp4" /></video><div class="prompt-overlay">Prompt 865: [replace with your prompt]</div></div>
+                <div class="matrix-video matrix-video-ours"><video controls muted loop playsinline preload="metadata"><source src="asset/videos/30s/flex/865-0_ema.mp4" type="video/mp4" /></video><div class="prompt-overlay">Prompt 865: [replace with your prompt]</div></div>
+              </div>
+              <div class="matrix-row">
+                <div class="matrix-video"><video controls muted loop playsinline preload="metadata"><source src="asset/videos/30s/causvid/output_185.mp4" type="video/mp4" /></video><div class="prompt-overlay">Prompt 185: [replace with your prompt]</div></div>
+                <div class="matrix-video"><video controls muted loop playsinline preload="metadata"><source src="asset/videos/30s/selfforcing/185.mp4" type="video/mp4" /></video><div class="prompt-overlay">Prompt 185: [replace with your prompt]</div></div>
+                <div class="matrix-video"><video controls muted loop playsinline preload="metadata"><source src="asset/videos/30s/longlive/rank0-185-0_lora.mp4" type="video/mp4" /></video><div class="prompt-overlay">Prompt 185: [replace with your prompt]</div></div>
+                <div class="matrix-video"><video controls muted loop playsinline preload="metadata"><source src="asset/videos/30s/rollingforcing/185.mp4" type="video/mp4" /></video><div class="prompt-overlay">Prompt 185: [replace with your prompt]</div></div>
+                <div class="matrix-video matrix-video-ours"><video controls muted loop playsinline preload="metadata"><source src="asset/videos/30s/flex/185-0_ema.mp4" type="video/mp4" /></video><div class="prompt-overlay">Prompt 185: [replace with your prompt]</div></div>
+              </div>
+              <div class="matrix-row">
+                <div class="matrix-video"><video controls muted loop playsinline preload="metadata"><source src="asset/videos/30s/causvid/output_950.mp4" type="video/mp4" /></video><div class="prompt-overlay">Prompt 950: [replace with your prompt]</div></div>
+                <div class="matrix-video"><video controls muted loop playsinline preload="metadata"><source src="asset/videos/30s/selfforcing/950.mp4" type="video/mp4" /></video><div class="prompt-overlay">Prompt 950: [replace with your prompt]</div></div>
+                <div class="matrix-video"><video controls muted loop playsinline preload="metadata"><source src="asset/videos/30s/longlive/rank0-950-0_lora.mp4" type="video/mp4" /></video><div class="prompt-overlay">Prompt 950: [replace with your prompt]</div></div>
+                <div class="matrix-video"><video controls muted loop playsinline preload="metadata"><source src="asset/videos/30s/rollingforcing/950.mp4" type="video/mp4" /></video><div class="prompt-overlay">Prompt 950: [replace with your prompt]</div></div>
+                <div class="matrix-video matrix-video-ours"><video controls muted loop playsinline preload="metadata"><source src="asset/videos/30s/flex/950-0_ema.mp4" type="video/mp4" /></video><div class="prompt-overlay">Prompt 950: [replace with your prompt]</div></div>
+              </div>
+
+              </div>
+        </div>
+
+        <div class="results-block">
+          <h3 class="results-subtitle">60s Videos (12x Horizon Extension)</h3>
+          <div class="card matrix-card">
+            <div class="matrix-shell matrix-shell-60s">
+              <div class="matrix-header">
+                <div class="matrix-method">Self Forcing</div>
+                <div class="matrix-method">LongLive</div>
+                <div class="matrix-method">Rolling Forcing</div>
+                <div class="matrix-method matrix-method-ours">Self Forcing+FLEX</div>
+              </div>
+              <div class="matrix-row">
+                <div class="matrix-video"><video controls muted loop playsinline preload="metadata"><source src="asset/videos/60s/selfforcing/016.mp4" type="video/mp4" /></video><div class="prompt-overlay">Prompt 016: [replace with your prompt]</div></div>
+                <div class="matrix-video"><video controls muted loop playsinline preload="metadata"><source src="asset/videos/60s/longlive/016.mp4" type="video/mp4" /></video><div class="prompt-overlay">Prompt 016: [replace with your prompt]</div></div>
+                <div class="matrix-video"><video controls muted loop playsinline preload="metadata"><source src="asset/videos/60s/rollingforcing/016.mp4" type="video/mp4" /></video><div class="prompt-overlay">Prompt 016: [replace with your prompt]</div></div>
+                <div class="matrix-video matrix-video-ours"><video controls muted loop playsinline preload="metadata"><source src="asset/videos/60s/selfforcing+flex/016.mp4" type="video/mp4" /></video><div class="prompt-overlay">Prompt 016: [replace with your prompt]</div></div>
+              </div>
+              <div class="matrix-row">
+                <div class="matrix-video"><video controls muted loop playsinline preload="metadata"><source src="asset/videos/60s/selfforcing/231.mp4" type="video/mp4" /></video><div class="prompt-overlay">Prompt 231: [replace with your prompt]</div></div>
+                <div class="matrix-video"><video controls muted loop playsinline preload="metadata"><source src="asset/videos/60s/longlive/rank0-231-0_lora.mp4" type="video/mp4" /></video><div class="prompt-overlay">Prompt 231: [replace with your prompt]</div></div>
+                <div class="matrix-video"><video controls muted loop playsinline preload="metadata"><source src="asset/videos/60s/rollingforcing/231.mp4" type="video/mp4" /></video><div class="prompt-overlay">Prompt 231: [replace with your prompt]</div></div>
+                <div class="matrix-video matrix-video-ours"><video controls muted loop playsinline preload="metadata"><source src="asset/videos/60s/selfforcing+flex/231-0_ema.mp4" type="video/mp4" /></video><div class="prompt-overlay">Prompt 231: [replace with your prompt]</div></div>
+              </div>
+              <div class="matrix-row">
+                <div class="matrix-video"><video controls muted loop playsinline preload="metadata"><source src="asset/videos/60s/selfforcing/296.mp4" type="video/mp4" /></video><div class="prompt-overlay">Prompt 296: [replace with your prompt]</div></div>
+                <div class="matrix-video"><video controls muted loop playsinline preload="metadata"><source src="asset/videos/60s/longlive/rank0-296-0_lora.mp4" type="video/mp4" /></video><div class="prompt-overlay">Prompt 296: [replace with your prompt]</div></div>
+                <div class="matrix-video"><video controls muted loop playsinline preload="metadata"><source src="asset/videos/60s/rollingforcing/296.mp4" type="video/mp4" /></video><div class="prompt-overlay">Prompt 296: [replace with your prompt]</div></div>
+                <div class="matrix-video matrix-video-ours"><video controls muted loop playsinline preload="metadata"><source src="asset/videos/60s/selfforcing+flex/296-0_ema.mp4" type="video/mp4" /></video><div class="prompt-overlay">Prompt 296: [replace with your prompt]</div></div>
+              </div>
+              <div class="matrix-row">
+                <div class="matrix-video"><video controls muted loop playsinline preload="metadata"><source src="asset/videos/60s/selfforcing/294.mp4" type="video/mp4" /></video><div class="prompt-overlay">Prompt 294: [replace with your prompt]</div></div>
+                <div class="matrix-video"><video controls muted loop playsinline preload="metadata"><source src="asset/videos/60s/longlive/rank0-294-0_lora%20%281%29.mp4" type="video/mp4" /></video><div class="prompt-overlay">Prompt 294: [replace with your prompt]</div></div>
+                <div class="matrix-video"><video controls muted loop playsinline preload="metadata"><source src="asset/videos/60s/rollingforcing/294.mp4" type="video/mp4" /></video><div class="prompt-overlay">Prompt 294: [replace with your prompt]</div></div>
+                <div class="matrix-video matrix-video-ours"><video controls muted loop playsinline preload="metadata"><source src="asset/videos/60s/selfforcing+flex/294-0_ema.mp4" type="video/mp4" /></video><div class="prompt-overlay">Prompt 294: [replace with your prompt]</div></div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="results-block ultra-long-block">
+          <h3 class="results-subtitle">Ultra-long Video Generation</h3>
+          <p class="results-note">FLEX is compatible with existing long-video inference pipelines for further generation horizon extension. For instance, it supports more stable multi-minute video generation with LongLive.</p>
+
+          <div class="ultra-layout">
+            <div class="ultra-tag-row">
+              <p class="ultra-tag">Appearance Consistency</p>
+              <p class="ultra-tag">Scene Dynamics</p>
+            </div>
+            <div class="ultra-method-row">
+              <p>LongLive</p>
+              <p class="ours">LongLive+FLEX</p>
+              <p>LongLive</p>
+              <p class="ours">LongLive+FLEX</p>
+            </div>
+            <div class="ultra-video-row">
+              <div class="matrix-video"><video controls muted loop playsinline preload="metadata"><source src="asset/videos/4min/longlive/rank0-70-0_lora.mp4" type="video/mp4" /></video><div class="prompt-overlay">Prompt 070: [replace with your prompt]</div></div>
+              <div class="matrix-video matrix-video-ours"><video controls muted loop playsinline preload="metadata"><source src="asset/videos/4min/longlive+flex/rank0-70-0_lora%20%282%29.mp4" type="video/mp4" /></video><div class="prompt-overlay">Prompt 070: [replace with your prompt]</div></div>
+              <div class="matrix-video"><video controls muted loop playsinline preload="metadata"><source src="asset/videos/4min/longlive/rank0-87-0_lora.mp4" type="video/mp4" /></video><div class="prompt-overlay">Prompt 087: [replace with your prompt]</div></div>
+              <div class="matrix-video matrix-video-ours"><video controls muted loop playsinline preload="metadata"><source src="asset/videos/4min/longlive+flex/rank0-87-0_lora.mp4" type="video/mp4" /></video><div class="prompt-overlay">Prompt 087: [replace with your prompt]</div></div>
+            </div>
+          </div>
+
+        </div>
+      </section>
+
+    </main>
+
+    <footer class="footer">
+      <p>© 2026 Project Authors. This website is for academic research communication.</p>
+    </footer>
+
+    <script src="script.js"></script>
+  </body>
+</html>
