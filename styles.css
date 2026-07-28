@@ -596,15 +596,15 @@ h2 {
 .matrix-header,
 .matrix-row {
   display: grid;
-  grid-template-columns: repeat(5, minmax(210px, 1fr));
+  grid-template-columns: repeat(6, minmax(190px, 1fr));
   gap: 8px;
-  min-width: 1100px;
+  min-width: 1180px;
 }
 
 .matrix-shell-60s .matrix-header,
 .matrix-shell-60s .matrix-row {
-  grid-template-columns: repeat(4, minmax(210px, 1fr));
-  min-width: 900px;
+  grid-template-columns: repeat(5, minmax(210px, 1fr));
+  min-width: 1100px;
 }
 
 .matrix-header {
@@ -915,18 +915,22 @@ pre {
 
   .matrix-header,
   .matrix-row {
-    grid-template-columns: repeat(5, minmax(185px, 1fr));
-    min-width: 980px;
+    grid-template-columns: repeat(6, minmax(175px, 1fr));
+    min-width: 1090px;
   }
 
   .matrix-shell-60s .matrix-header,
   .matrix-shell-60s .matrix-row {
-    grid-template-columns: repeat(4, minmax(185px, 1fr));
-    min-width: 790px;
+    grid-template-columns: repeat(5, minmax(175px, 1fr));
+    min-width: 900px;
   }
 
   .matrix-header {
-    min-width: 980px;
+    min-width: 1090px;
+  }
+
+  .matrix-shell-60s .matrix-header {
+    min-width: 900px;
   }
 
   .grid-5 {
